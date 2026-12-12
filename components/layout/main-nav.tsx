@@ -6,9 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { isActive, NAV_ITEMS } from "./nav-items";
 
-const DESKTOP_ITEMS = NAV_ITEMS.filter((i) => i.href !== "/settings");
-
-/** Text navigation in the top bar (desktop). Settings lives in the account menu. */
+/** Text navigation in the top bar (desktop). */
 export function MainNav() {
   return (
     <nav aria-label="Main" className="hidden md:block">
@@ -28,7 +26,7 @@ function ActiveLinks() {
 function Links({ pathname }: { pathname: string | null }) {
   return (
     <ul className="flex items-center gap-1">
-      {DESKTOP_ITEMS.map(({ href, label }) => {
+      {NAV_ITEMS.map(({ href, label }) => {
         const active = pathname !== null && isActive(href, pathname);
         return (
           <li key={href}>

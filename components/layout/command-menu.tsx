@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { defaultFilter } from "cmdk";
-import { BarChart3, BookIcon, Globe, Heart, Loader2, PartyPopper, Plus, Search, Sparkles, Sprout, Swords, Tags as TagsIcon } from "lucide-react";
+import { BarChart3, BookIcon, Globe, Heart, Loader2, PartyPopper, Plus, Search, Settings, Sparkles, Sprout, Swords, Tags as TagsIcon } from "lucide-react";
 import { BookCover } from "@/components/books/book-cover";
 import { useCatalogSearch } from "@/components/books/find-in-catalog";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { normalizeIsbn } from "@/lib/isbn";
-import { NAV_ITEMS } from "./nav-items";
+import { LIBRARY_SECTIONS, NAV_ITEMS } from "./nav-items";
 
 export interface CommandBook {
   id: string;
@@ -140,7 +140,7 @@ export function CommandMenu({ books }: { books: CommandBook[] }) {
               </CommandItem>
             </CommandGroup>
             <CommandGroup heading="Pages">
-              {NAV_ITEMS.map(({ href, label, icon: Icon }) => (
+              {[...NAV_ITEMS, ...LIBRARY_SECTIONS.slice(1), { href: "/settings", label: "Settings", icon: Settings }].map(({ href, label, icon: Icon }) => (
                 <CommandItem key={href} value={`page ${label}`} onSelect={() => go(href)}>
                   <Icon aria-hidden />
                   {label}
