@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { Plus, Sparkles } from "lucide-react";
+import { Plus } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { WishlistSections } from "@/components/layout/section-tabs";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { WishlistBoard } from "@/components/wishlist/wishlist-board";
 import { getBooks } from "@/lib/data/books";
+import { hasUnseenPicks } from "@/lib/data/release-picks";
 
 export const metadata: Metadata = { title: "Wishlist" };
 
@@ -17,23 +19,25 @@ export default function WishlistPage() {
         eyebrow="Books to get"
         title="Wishlist"
         actions={
-          <div className="flex flex-wrap gap-2">
-            <Link href="/releases" className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 text-[15px]" })}>
-              <Sparkles aria-hidden />
-              New releases
-            </Link>
-            <Link href="/books/new?wishlist=1" className={buttonVariants({ className: "h-11 rounded-full px-5 text-[15px]" })}>
-              <Plus aria-hidden />
-              Add to wishlist
-            </Link>
-          </div>
+          <Link href="/books/new?wishlist=1" className={buttonVariants({ className: "h-11 rounded-full px-5 text-[15px]" })}>
+            <Plus aria-hidden />
+            Add to wishlist
+          </Link>
         }
       />
+      {/* The dot on Releases needs your picks, so it streams in; the switch itself shows at once. */}
+      <Suspense fallback={<WishlistSections current="wishlist" />}>
+        <Sections />
+      </Suspense>
       <Suspense fallback={<Skeleton className="h-96 w-full rounded-3xl" />}>
         <WishlistData />
       </Suspense>
     </main>
   );
+}
+
+async function Sections() {
+  return <WishlistSections current="wishlist" newReleases={await hasUnseenPicks()} />;
 }
 
 async function WishlistData() {

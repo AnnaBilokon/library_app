@@ -11,6 +11,7 @@ import { requireUser } from "@/lib/auth";
 import { finishedPerYear } from "@/lib/challenge";
 import { getBooks } from "@/lib/data/books";
 import { getGoals } from "@/lib/data/goals";
+import { hasUnseenPicks } from "@/lib/data/release-picks";
 import { getSettings } from "@/lib/data/settings";
 import { Logo } from "@/components/layout/logo";
 
@@ -27,7 +28,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Link href="/" aria-label="Punkt, go to the Dashboard" className="rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
             <Logo markClassName="size-8" wordClassName="text-[1.4rem]" />
           </Link>
-          <MainNav />
+          <Suspense fallback={<MainNav />}>
+            <MainNavWithDots />
+          </Suspense>
           <div className="ml-auto flex items-center gap-1.5">
             <AddSheet variant="header" />
             <Suspense fallback={<div className="size-9 md:w-56" />}>
@@ -41,12 +44,27 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <div className="flex-1 pb-20 md:pb-0">{children}</div>
-      <MobileNav />
+      <Suspense fallback={<MobileNav />}>
+        <MobileNavWithDots />
+      </Suspense>
       <Suspense fallback={null}>
         <ChallengeCheck />
       </Suspense>
     </div>
   );
+}
+
+/** Tabs with something new get a dot: the Wishlist while there are release picks you haven't seen. */
+async function navDots(): Promise<string[]> {
+  return (await hasUnseenPicks()) ? ["/wishlist"] : [];
+}
+
+async function MainNavWithDots() {
+  return <MainNav dots={await navDots()} />;
+}
+
+async function MobileNavWithDots() {
+  return <MobileNav dots={await navDots()} />;
 }
 
 async function Account() {

@@ -24,19 +24,25 @@ export interface PickInfo {
   seen: boolean;
 }
 
-/** New releases: what the check found on the publishers' pages, filtered your way, with picks for you on top. */
+/**
+ * Releases, most personal first: picks for you, then your wishlist's release days (`releaseDays`),
+ * then everything the check found on the publishers' pages, filtered your way. The check and the
+ * publishers' list (admins) come last, since they're tools, not reading.
+ */
 export function ReleasesView({
   releases,
   sources,
   isAdmin,
   picks,
   today,
+  releaseDays,
 }: {
   releases: Release[];
   sources: ReleaseSource[];
   isAdmin: boolean;
   picks: PickInfo[];
   today: string;
+  releaseDays?: React.ReactNode;
 }) {
   const [genres, setGenres] = useState<string[]>([]);
   const [sort, setSort] = useState<"found" | "release">("found");
@@ -78,13 +84,6 @@ export function ReleasesView({
 
   return (
     <div className="flex flex-col gap-8">
-      {isAdmin && (
-        <div className="flex flex-col gap-4">
-          <ReleaseCheck sources={sources} />
-          <SourcesEditor sources={sources} />
-        </div>
-      )}
-
       {forYou.length > 0 && (
         <section aria-labelledby="for-you-title" className="flex flex-col gap-4 rounded-3xl bg-accent/60 p-5 md:p-6 dark:bg-accent/50">
           <h2 id="for-you-title" className="flex items-center gap-2 font-heading text-2xl font-semibold text-heading">
@@ -99,6 +98,9 @@ export function ReleasesView({
         </section>
       )}
 
+      {releaseDays}
+
+      <h2 className="-mb-4 font-heading text-2xl font-semibold text-heading">All new releases</h2>
       {releases.length === 0 ? (
         <p className="rounded-2xl bg-muted/60 p-6 text-muted-foreground">
           {isAdmin ? "Nothing found yet. Press Check for new releases to read the publishers' pages." : "No new releases yet."}
@@ -179,6 +181,16 @@ export function ReleasesView({
             ))}
           </ul>
         </>
+      )}
+
+      {isAdmin && (
+        <section aria-labelledby="sources-title" className="flex flex-col gap-4 border-t border-border pt-8">
+          <h2 id="sources-title" className="font-heading text-xl font-semibold text-heading">
+            Publishers&apos; pages
+          </h2>
+          <ReleaseCheck sources={sources} />
+          <SourcesEditor sources={sources} />
+        </section>
       )}
     </div>
   );

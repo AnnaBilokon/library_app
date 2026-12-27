@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { LibraryView } from "@/components/books/library-view";
 import { COLUMNS_COOKIE, LAYOUT_COOKIE, parseColumns, type LibraryLayout } from "@/lib/books/layout";
 import { LibrarySkeleton } from "@/components/books/library-skeleton";
-import { LibrarySections } from "@/components/layout/library-sections";
+import { LibrarySections } from "@/components/layout/section-tabs";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthorCountriesProvider } from "@/components/countries/author-countries-context";
 import { getAuthorCountries } from "@/lib/data/author-countries";

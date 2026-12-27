@@ -6,24 +6,24 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { isActive, NAV_ITEMS } from "./nav-items";
 
-/** Text navigation in the top bar (desktop). */
-export function MainNav() {
+/** Text navigation in the top bar (desktop). `dots`: places (by href) with something new. */
+export function MainNav({ dots = [] }: { dots?: string[] }) {
   return (
     <nav aria-label="Main" className="hidden md:block">
       {/* The current path is only known at request time on dynamic routes, so the
           prerendered version shows no active link and the highlight streams in. */}
-      <Suspense fallback={<Links pathname={null} />}>
-        <ActiveLinks />
+      <Suspense fallback={<Links pathname={null} dots={dots} />}>
+        <ActiveLinks dots={dots} />
       </Suspense>
     </nav>
   );
 }
 
-function ActiveLinks() {
-  return <Links pathname={usePathname()} />;
+function ActiveLinks({ dots }: { dots: string[] }) {
+  return <Links pathname={usePathname()} dots={dots} />;
 }
 
-function Links({ pathname }: { pathname: string | null }) {
+function Links({ pathname, dots }: { pathname: string | null; dots: string[] }) {
   return (
     <ul className="flex items-center gap-1">
       {NAV_ITEMS.map(({ href, label }) => {
@@ -39,6 +39,12 @@ function Links({ pathname }: { pathname: string | null }) {
               )}
             >
               {label}
+              {dots.includes(href) && (
+                <>
+                  <span className="ml-1.5 size-2 rounded-full bg-primary dark:bg-highlight" aria-hidden />
+                  <span className="sr-only">(new)</span>
+                </>
+              )}
             </Link>
           </li>
         );

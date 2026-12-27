@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { LibrarySections } from "@/components/layout/library-sections";
+import { LibrarySections } from "@/components/layout/section-tabs";
 import { PageHeader } from "@/components/layout/page-header";
 import { SellBoard } from "@/components/selling/sell-board";
 import { Skeleton } from "@/components/ui/skeleton";
