@@ -3,8 +3,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AddSheet } from "./add-sheet";
 import { isActive, NAV_ITEMS } from "./nav-items";
 
 /** Bottom tab bar for phones (hidden from the md breakpoint up): four places, Add in the middle. */
@@ -37,14 +37,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
         <Tab key={item.href} item={item} pathname={pathname} />
       ))}
       <li className="grid place-items-center">
-        <Link
-          href="/books/new"
-          aria-label="Add a book"
-          aria-current={pathname === "/books/new" ? "page" : undefined}
-          className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-md transition-transform active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <Plus className="size-6" aria-hidden />
-        </Link>
+        <AddSheet variant="tab" />
       </li>
       {rest.map((item) => (
         <Tab key={item.href} item={item} pathname={pathname} />
