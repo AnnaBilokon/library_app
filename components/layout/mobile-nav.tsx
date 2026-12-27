@@ -3,13 +3,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isActive, NAV_ITEMS } from "./nav-items";
 
-// Settings is in the account menu, which phones show in the top bar too.
-const TAB_ITEMS = NAV_ITEMS.filter((i) => i.href !== "/settings");
-
-/** Bottom tab bar for phones (hidden from the md breakpoint up). */
+/** Bottom tab bar for phones (hidden from the md breakpoint up): four places, Add in the middle. */
 export function MobileNav() {
   return (
     <nav
@@ -29,30 +27,49 @@ function ActiveTabs() {
   return <Tabs pathname={usePathname()} />;
 }
 
+const [first, second, ...rest] = NAV_ITEMS;
+
 function Tabs({ pathname }: { pathname: string | null }) {
   return (
-    // Room at the edges so the outer labels ("Dashboard", "Sell") clear rounded screen corners.
+    // Room at the edges so the outer labels clear rounded screen corners.
     <ul className="grid grid-cols-5 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]">
-      {TAB_ITEMS.map(({ href, label, icon: Icon }) => {
-        const active = pathname !== null && isActive(href, pathname);
-        return (
-          <li key={href}>
-            <Link
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-                active && "text-foreground",
-              )}
-            >
-              <span className={cn("grid h-7 w-12 place-items-center rounded-full", active && "bg-highlight text-highlight-foreground")}>
-                <Icon className="size-5" aria-hidden />
-              </span>
-              {label}
-            </Link>
-          </li>
-        );
-      })}
+      {[first, second].map((item) => (
+        <Tab key={item.href} item={item} pathname={pathname} />
+      ))}
+      <li className="grid place-items-center">
+        <Link
+          href="/books/new"
+          aria-label="Add a book"
+          aria-current={pathname === "/books/new" ? "page" : undefined}
+          className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-md transition-transform active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Plus className="size-6" aria-hidden />
+        </Link>
+      </li>
+      {rest.map((item) => (
+        <Tab key={item.href} item={item} pathname={pathname} />
+      ))}
     </ul>
+  );
+}
+
+function Tab({ item: { href, label, icon: Icon }, pathname }: { item: (typeof NAV_ITEMS)[number]; pathname: string | null }) {
+  const active = pathname !== null && isActive(href, pathname);
+  return (
+    <li>
+      <Link
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "flex h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          active && "text-foreground",
+        )}
+      >
+        <span className={cn("grid h-7 w-12 place-items-center rounded-full", active && "bg-highlight text-highlight-foreground")}>
+          <Icon className="size-5" aria-hidden />
+        </span>
+        {label}
+      </Link>
+    </li>
   );
 }

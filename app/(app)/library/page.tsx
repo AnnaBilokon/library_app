@@ -5,7 +5,8 @@ import { LibraryView } from "@/components/books/library-view";
 import { COLUMNS_COOKIE, LAYOUT_COOKIE, parseColumns, type LibraryLayout } from "@/lib/books/layout";
 import { LibrarySkeleton } from "@/components/books/library-skeleton";
 import Link from "next/link";
-import { Heart, Plus, Sparkles, Swords } from "lucide-react";
+import { Plus } from "lucide-react";
+import { LibrarySections } from "@/components/layout/library-sections";
 import { PageHeader } from "@/components/layout/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import { AuthorCountriesProvider } from "@/components/countries/author-countries-context";
@@ -29,26 +30,14 @@ export default function LibraryPage() {
         eyebrow="Your shelves"
         title="Library"
         actions={
-          <div className="flex flex-wrap gap-2">
-            <Link href="/favorites" className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 text-[15px]" })}>
-              <Heart aria-hidden />
-              Favourites
-            </Link>
-            <Link href="/battle" className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 text-[15px]" })}>
-              <Swords aria-hidden />
-              Book Battle
-            </Link>
-            <Link href="/surprise" className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 text-[15px]" })}>
-              <Sparkles aria-hidden />
-              Surprise me
-            </Link>
-            <Link href="/books/new" className={buttonVariants({ className: "h-11 rounded-full px-5 text-[15px]" })}>
-              <Plus aria-hidden />
-              Add a book
-            </Link>
-          </div>
+          // Phones have the Add button in the tab bar.
+          <Link href="/books/new" className={buttonVariants({ className: "h-11 rounded-full px-5 text-[15px] max-md:hidden" })}>
+            <Plus aria-hidden />
+            Add a book
+          </Link>
         }
       />
+      <LibrarySections current="books" />
       <Suspense fallback={<LibrarySkeleton />}>
         <LibraryData />
       </Suspense>
