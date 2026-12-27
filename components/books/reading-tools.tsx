@@ -435,8 +435,18 @@ export function ShelfProgress({ book }: { book: Book }) {
 
 // ───────────────────────── finished ─────────────────────────
 
-/** Asks for the dates and your rating when you mark a book finished. */
-export function FinishDialog({ book, open, onOpenChange }: { book: Book; open: boolean; onOpenChange: (o: boolean) => void }) {
+/** Asks for the dates and your rating when you mark a book finished. `onDone` runs after it's saved. */
+export function FinishDialog({
+  book,
+  open,
+  onOpenChange,
+  onDone,
+}: {
+  book: Pick<Book, "id" | "title" | "readings" | "rating" | "timesRead">;
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  onDone?: () => void;
+}) {
   const current = openReading(book.readings);
   const [startedAt, setStartedAt] = useState(current?.startedAt ?? "");
   const [finishedAt, setFinishedAt] = useState(() => todayLocal());
@@ -460,6 +470,7 @@ export function FinishDialog({ book, open, onOpenChange }: { book: Book; open: b
       }
       toast.success(book.timesRead > 0 ? "Finished again!" : "Finished!");
       onOpenChange(false);
+      onDone?.();
     });
   };
 

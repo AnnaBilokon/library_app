@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChallengeCelebration } from "@/components/dashboard/challenge-celebration";
+import { AddSheet } from "@/components/layout/add-sheet";
 import { CommandMenu } from "@/components/layout/command-menu";
 import { MainNav } from "@/components/layout/main-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -28,6 +29,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </Link>
           <MainNav />
           <div className="ml-auto flex items-center gap-1.5">
+            <AddSheet variant="header" />
             <Suspense fallback={<div className="size-9 md:w-56" />}>
               <SearchIndex />
             </Suspense>

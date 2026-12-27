@@ -12,7 +12,8 @@ import { requireUser } from "@/lib/auth";
 import { LEAVES_QUEUE } from "@/lib/books/queue";
 import { openReading, planStatusChange, statusFromReadings } from "@/lib/books/reading-logic";
 import { linkToCatalog, shareCoverWithCatalog } from "@/lib/catalog/link";
-import { getBook } from "@/lib/data/books";
+import { logCandidates, type LogBook } from "@/lib/books/log-reading";
+import { getBook, getBooks } from "@/lib/data/books";
 import {
   bookInputSchema,
   bookInputToRow,
@@ -32,6 +33,12 @@ const id = z.uuid();
 const isoDate = z.iso.date();
 const ok = <T>(data: T): ActionResult<T> => ({ ok: true, data });
 const fail = (error: string): ActionResult<never> => ({ ok: false, error });
+
+/** The Add sheet's "Log a reading": your Library books, fetched when you open it (not on every page). */
+export async function booksToLog(): Promise<ActionResult<LogBook[]>> {
+  await requireUser();
+  return ok(logCandidates(await getBooks()));
+}
 
 /** Every page shows book data, so refresh them all (this also refreshes the page you're on). */
 function refreshAll() {

@@ -87,9 +87,9 @@ export function isActive(href: string, pathname: string): boolean {
     // Stats is a tab of the Dashboard.
     case "/":
       return pathname === "/" || startsWithAny(pathname, ["/stats"]);
-    // A book's page, and the Series and Selling sections, are part of the Library.
+    // A book's page (and adding one), and the Series and Selling sections, are part of the Library.
     case "/library":
-      return startsWithAny(pathname, ["/library", "/books", "/series", "/sell"]) && !pathname.startsWith("/books/new");
+      return startsWithAny(pathname, ["/library", "/books", "/series", "/sell"]);
     // New releases is reached from the Wishlist.
     case "/wishlist":
       return startsWithAny(pathname, ["/wishlist", "/releases"]);

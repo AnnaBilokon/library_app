@@ -27,8 +27,8 @@ describe("isActive", () => {
     expect(activeTab(pathname)).toEqual([label]);
   });
 
-  it("lights up no tab while adding a book (the Add button is current)", () => {
-    expect(activeTab("/books/new")).toEqual([]);
+  it("counts adding a book as the Library", () => {
+    expect(activeTab("/books/new")).toEqual(["Library"]);
   });
 
   it("does not match a page that only shares a prefix", () => {
