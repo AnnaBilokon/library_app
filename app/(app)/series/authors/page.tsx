@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthorCountriesProvider } from "@/components/countries/author-countries-context";
-import { LibrarySections } from "@/components/layout/library-sections";
+import { LibrarySections } from "@/components/layout/section-tabs";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthorCollectionsView } from "@/components/series/author-collections-view";
 import { CollectionTabs } from "@/components/series/collection-tabs";

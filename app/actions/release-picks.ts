@@ -24,7 +24,7 @@ export async function makeReleasePicks(today: string): Promise<ActionResult<numb
   }
 }
 
-/** Marks your unseen picks as seen (the Dashboard card goes away until there are new ones). */
+/** Marks your unseen picks as seen (opening Releases does this; the dots and the Dashboard row go away). */
 export async function markReleasePicksSeen(): Promise<ActionResult> {
   await requireUser();
   const supabase = await createClient();

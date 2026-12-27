@@ -34,6 +34,21 @@ export const LIBRARY_SECTIONS = [
 
 export type LibrarySection = (typeof LIBRARY_SECTIONS)[number]["id"];
 
+/** The Wishlist's sections: books you want, and new releases from the publishers. */
+export const WISHLIST_SECTIONS = [
+  { id: "wishlist", href: "/wishlist", label: "Wishlist", icon: Heart },
+  { id: "releases", href: "/releases", label: "Releases", icon: Sparkles },
+] as const;
+
+export type WishlistSection = (typeof WISHLIST_SECTIONS)[number]["id"];
+
+export interface Section {
+  id: string;
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}
+
 export interface HubLink {
   href: string;
   label: string;
